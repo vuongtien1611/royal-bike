@@ -1,0 +1,145 @@
+[
+  {
+    "name": "Thống Nhất",
+    "slug": "thong-nhat",
+    "sort_order": 1,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19a8",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Califa",
+    "slug": "califa",
+    "sort_order": 2,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19a9",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Calli",
+    "slug": "calli",
+    "sort_order": 3,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19aa",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Life",
+    "slug": "life",
+    "sort_order": 4,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19ab",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Hector",
+    "slug": "hector",
+    "sort_order": 5,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19ac",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Royalbaby",
+    "slug": "royalbaby",
+    "sort_order": 6,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19ad",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Fornix",
+    "slug": "fornix",
+    "sort_order": 7,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19ae",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "QT",
+    "slug": "qt",
+    "sort_order": 8,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19af",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Trinx",
+    "slug": "trinx",
+    "sort_order": 9,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19b0",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Miamor",
+    "slug": "miamor",
+    "sort_order": 10,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19b1",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Cavanio",
+    "slug": "cavanio",
+    "sort_order": 11,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19b2",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Sava",
+    "slug": "sava",
+    "sort_order": 12,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19b3",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  },
+  {
+    "name": "Topright",
+    "slug": "topright",
+    "sort_order": 13,
+    "active": true,
+    "id": "6b01c7b3c46c02ba28cb19b4",
+    "created_date": "2026-11-21T16:32:51.225000",
+    "updated_date": "2026-11-21T16:32:51.225000",
+    "created_by_id": "6b01c6987b8610f82e7fc685",
+    "is_sample": false
+  }
+]

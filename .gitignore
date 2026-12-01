@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Test artifacts & Chrome temporary test profiles
+tests/.temp/
+.chrome-test-profiles/
+royal_chrome_*
+chrome_test_*
+inspect_*
+
+# OS and temporary files
+Thumbs.db
+.DS_Store
+*.log
+*.tmp
+*.bak
+*.orig.bak
+
+# Static deployment build output
+dist-gh-pages/
+
+# Local environment
+.env
+.env.local

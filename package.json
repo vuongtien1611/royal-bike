@@ -1,0 +1,14 @@
+{
+  "name": "web-ban-xe-dap",
+  "version": "1.0.0",
+  "description": "ROYAL BIKE - Website bán xe đạp (Full HTML/CSS/JS được tải từ thick-royal-ride-hub.base44.app)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run_all.js",
+    "build:gh-pages": "node scripts/build-gh-pages.js"
+  },
+  "keywords": ["bike", "royal-bike", "base44"],
+  "author": "",
+  "license": "ISC"
+}

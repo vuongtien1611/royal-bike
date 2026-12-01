@@ -1,0 +1,1 @@
+import{a as e,n as t,t as n}from"./jsx-runtime-BiX_BIZ9-v26.js";var r=e(t(),1),i=n(),a=(0,r.createContext)({action:null,setAction:()=>{}});function o({children:e}){let[t,n]=(0,r.useState)(null),o=(0,r.useMemo)(()=>({action:t,setAction:n}),[t]);return(0,i.jsx)(a.Provider,{value:o,children:e})}function s(){return(0,r.useContext)(a)}export{s as n,o as t};
