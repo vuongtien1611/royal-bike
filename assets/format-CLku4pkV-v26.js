@@ -1,0 +1,1 @@
+function e(e){let t=Number(e);return!t||Number.isNaN(t)?`Liên hệ`:`${t.toLocaleString(`vi-VN`)}₫`}function t(e,t){return!t||t<=e?0:Math.round((t-e)/t*100)}function n(e){if(!e)return``;let t=new Date(e);return Number.isNaN(t.getTime())?``:t.toLocaleDateString(`vi-VN`,{day:`2-digit`,month:`2-digit`,year:`numeric`,timeZone:`Asia/Ho_Chi_Minh`})}export{n,e as r,t};

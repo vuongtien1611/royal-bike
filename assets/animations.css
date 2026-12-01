@@ -1,0 +1,1552 @@
+/* ==========================================================================
+   ROYAL BIKE - FRONTEND ANIMATION & MICRO-INTERACTION SYSTEM (V3)
+   Professional, GPU-accelerated motion architecture.
+   Diverse per-section choreography, responsive transitions, robust Chrome stability.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. GLOBAL SYSTEM & ACCESSIBILITY (PREFERS-REDUCED-MOTION)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduced-motion [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Base styles: without js (no .has-reveal), elements are 100% visible */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   2. HEADER & NAVIGATION
+
+/* Brand Logo Responsive Sizing */
+.header-brand-logo {
+  height: 36px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .header-brand-logo {
+    height: 40px;
+    max-width: 225px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header-brand-logo {
+    height: 48px;
+    max-width: 260px;
+  }
+}
+
+   ========================================================================== */
+header.sticky {
+  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              padding 0.3s ease;
+  will-change: box-shadow, background-color, padding;
+}
+
+header.header-scrolled {
+  box-shadow: 0 4px 20px -2px rgba(16, 17, 20, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Header Logo Subtle Entrance on Initial Load */
+@keyframes logoIntro {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+header a[aria-label*="ROYAL BIKE"] img,
+header a[href="/"] img {
+  animation: logoIntro 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Menu Links - Animated Underline from Left to Right */
+nav a[href]:not([class*="bg-primary"]):not([class*="btn"]) {
+  position: relative;
+  transition: color 0.22s ease;
+}
+
+nav a[href]:not([class*="bg-primary"]):not([class*="btn"])::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background-color: #e11d48;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  nav a[href]:not([class*="bg-primary"]):not([class*="btn"]):hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Dropdown Menu - Smooth Fade + Scale */
+header div[class*="group-hover:visible"] {
+  transform-origin: top center;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.22s ease !important;
+}
+
+
+/* ==========================================================================
+   DROPDOWN & MEGA MENU INTERACTION STYLES (ROYAL BIKE)
+   Hover: #FFF1F2 background, #E60012 brand text, 3px red indicator, translateX(4px).
+   Transition: 220ms smooth, border-radius 7px, no layout shift or column jumping.
+   Focus-visible: 2px outline for keyboard accessibility.
+   Active: deep red text #C6000B + fixed indicator for active page or press.
+   ========================================================================== */
+header div[class*="group-hover:visible"] ul li a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 6px 10px 6px 12px !important;
+  margin: 0 !important;
+  border-radius: 7px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  color: #4b5563 !important;
+  text-decoration: none !important;
+  background-color: transparent !important;
+  overflow: hidden !important;
+  transform: translateZ(0);
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms ease !important;
+  will-change: transform, background-color, color;
+}
+
+/* 3px Red Indicator Bar on Left Edge */
+header div[class*="group-hover:visible"] ul li a::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 4px !important;
+  bottom: 4px !important;
+  width: 3px !important;
+  background-color: #E60012 !important;
+  border-radius: 0 3px 3px 0 !important;
+  opacity: 0 !important;
+  transform: scaleY(0.3) translateX(-2px) !important;
+  transform-origin: center left !important;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 220ms ease !important;
+  pointer-events: none !important;
+}
+
+/* Hover State */
+@media (hover: hover) {
+  header div[class*="group-hover:visible"] ul li a:hover,
+header div[class*="group-hover:visible"] ul li a:focus {
+    background-color: #FFF1F2 !important;
+    color: #E60012 !important;
+    transform: translateX(4px) !important;
+  }
+
+  header div[class*="group-hover:visible"] ul li a:hover::before,
+header div[class*="group-hover:visible"] ul li a:focus::before {
+    opacity: 1 !important;
+    transform: scaleY(1) translateX(0) !important;
+  }
+}
+
+/* Focus-visible State (Keyboard Accessibility) */
+header div[class*="group-hover:visible"] ul li a:focus-visible {
+  outline: 2px solid #E60012 !important;
+  outline-offset: 1px !important;
+  background-color: #FFF1F2 !important;
+  color: #E60012 !important;
+  transform: translateX(4px) !important;
+}
+
+header div[class*="group-hover:visible"] ul li a:focus-visible::before {
+  opacity: 1 !important;
+  transform: scaleY(1) translateX(0) !important;
+}
+
+/* Default State: Ensure unhovered items never inherit router active highlight */
+header div[class*="group-hover:visible"] ul li a:not(:hover):not(:focus):not(:active),
+header div[class*="group-hover:visible"] ul li a.active:not(:hover):not(:focus):not(:active),
+header div[class*="group-hover:visible"] ul li a[data-status="active"]:not(:hover):not(:focus):not(:active),
+header div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:focus):not(:active) {
+  background-color: transparent !important;
+  color: #4b5563 !important;
+  font-weight: normal !important;
+  transform: none !important;
+}
+
+header div[class*="group-hover:visible"] ul li a:not(:hover):not(:focus):not(:active)::before,
+header div[class*="group-hover:visible"] ul li a.active:not(:hover):not(:focus):not(:active)::before,
+header div[class*="group-hover:visible"] ul li a[data-status="active"]:not(:hover):not(:focus):not(:active)::before,
+header div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:focus):not(:active)::before {
+  opacity: 0 !important;
+  transform: scaleY(0.3) translateX(-2px) !important;
+}
+
+/* Active Press State (Only on actual mouse click / mousedown) */
+header div[class*="group-hover:visible"] ul li a:active {
+  background-color: #FFF1F2 !important;
+  color: #C6000B !important;
+  transform: translateX(4px) !important;
+}
+
+header div[class*="group-hover:visible"] ul li a:active::before {
+  opacity: 1 !important;
+  transform: scaleY(1) translateX(0) !important;
+  background-color: #C6000B !important;
+}
+
+/* Search Autocomplete Dropdown Items */
+header div.absolute[class*="z-50"] a[href*="/san-pham/"] {
+  position: relative !important;
+  border-radius: 7px !important;
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+header div.absolute[class*="z-50"] a[href*="/san-pham/"]::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 6px !important;
+  bottom: 6px !important;
+  width: 3px !important;
+  background-color: #E60012 !important;
+  border-radius: 0 3px 3px 0 !important;
+  opacity: 0 !important;
+  transform: scaleY(0.4) translateX(-2px) !important;
+  transform-origin: center left !important;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  pointer-events: none !important;
+}
+
+@media (hover: hover) {
+  header div.absolute[class*="z-50"] a[href*="/san-pham/"]:hover {
+    background-color: #FFF1F2 !important;
+    transform: translateX(4px) !important;
+  }
+
+  header div.absolute[class*="z-50"] a[href*="/san-pham/"]:hover span.truncate {
+    color: #E60012 !important;
+  }
+
+  header div.absolute[class*="z-50"] a[href*="/san-pham/"]:hover::before {
+    opacity: 1 !important;
+    transform: scaleY(1) translateX(0) !important;
+  }
+}
+
+/* Mobile Drawer Menu Interactive Items */
+div[class*="max-w-[340px]"] ul li a {
+  position: relative !important;
+  border-radius: 8px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  transition: background-color 200ms ease,
+              color 200ms ease,
+              transform 200ms ease !important;
+}
+
+div[class*="max-w-[340px]"] ul li a::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 8px !important;
+  bottom: 8px !important;
+  width: 3px !important;
+  background-color: #E60012 !important;
+  border-radius: 0 3px 3px 0 !important;
+  opacity: 0 !important;
+  transform: scaleY(0.3) !important;
+  transition: opacity 200ms ease, transform 200ms ease !important;
+  pointer-events: none !important;
+}
+
+/* Mobile Drawer: Ensure unhovered items never inherit router active highlight */
+div[class*="max-w-[340px]"] ul li a:not(:hover):not(:focus):not(:active),
+div[class*="max-w-[340px]"] ul li a.active:not(:hover):not(:focus):not(:active),
+div[class*="max-w-[340px]"] ul li a[data-status="active"]:not(:hover):not(:focus):not(:active),
+div[class*="max-w-[340px]"] ul li a[aria-current="page"]:not(:hover):not(:focus):not(:active) {
+  background-color: transparent !important;
+  color: #4b5563 !important;
+  font-weight: normal !important;
+  transform: none !important;
+}
+
+div[class*="max-w-[340px]"] ul li a:not(:hover):not(:focus):not(:active)::before,
+div[class*="max-w-[340px]"] ul li a.active:not(:hover):not(:focus):not(:active)::before,
+div[class*="max-w-[340px]"] ul li a[data-status="active"]:not(:hover):not(:focus):not(:active)::before,
+div[class*="max-w-[340px]"] ul li a[aria-current="page"]:not(:hover):not(:focus):not(:active)::before {
+  opacity: 0 !important;
+  transform: scaleY(0.3) !important;
+}
+
+div[class*="max-w-[340px]"] ul li a:active {
+  background-color: #FFF1F2 !important;
+  color: #E60012 !important;
+  transform: translateX(4px) !important;
+}
+
+div[class*="max-w-[340px]"] ul li a:active::before {
+  opacity: 1 !important;
+  transform: scaleY(1) !important;
+}
+
+/* Search Bar - Animated Focus & Border Transition */
+header input[type="search"],
+header input[aria-label*="Tìm kiếm"],
+input[placeholder*="Tìm kiếm"] {
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              background-color 0.25s ease,
+              transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+header input[type="search"]:focus,
+header input[aria-label*="Tìm kiếm"]:focus,
+input[placeholder*="Tìm kiếm"]:focus {
+  border-color: #e11d48 !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16) !important;
+  background-color: #ffffff !important;
+  transform: scale(1.004);
+}
+
+header button[type="submit"] {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease !important;
+}
+
+@media (hover: hover) {
+  header button[type="submit"]:hover {
+    transform: scale(1.06);
+    background-color: #c6000b !important;
+  }
+}
+
+header button[type="submit"]:active {
+  transform: scale(0.94);
+}
+
+/* ==========================================================================
+   3. HERO SLIDER BANNER
+   ========================================================================== */
+.homepage-banner-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2673 / 888;
+  overflow: hidden;
+  background-color: #f1f5f9;
+  background-image: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 50%, #f8fafc 100%);
+  background-size: 200% 100%;
+  animation: bannerSkeleton 1.8s infinite linear;
+}
+
+@keyframes bannerSkeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.homepage-banner-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1), transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  image-rendering: auto;
+  will-change: opacity, transform;
+}
+
+.homepage-banner-slide.opacity-100 {
+  opacity: 1 !important;
+  transform: scale(1) translateX(0) !important;
+}
+
+.homepage-banner-slide.opacity-0 {
+  opacity: 0 !important;
+  transform: scale(1.025) translateX(12px) !important;
+  pointer-events: none;
+}
+
+.homepage-banner-arrow {
+  display: grid;
+  height: 44px;
+  width: 44px;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(0, 0, 0, 0.32);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.22s ease,
+              opacity 0.25s ease !important;
+  opacity: 0;
+  outline: none;
+}
+
+.homepage-banner-container:hover .homepage-banner-arrow {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .homepage-banner-arrow:hover {
+    background: rgba(0, 0, 0, 0.65) !important;
+    transform: scale(1.1) !important;
+  }
+}
+
+.homepage-banner-arrow:active {
+  transform: scale(0.92) !important;
+}
+
+@media (max-width: 767px) {
+  .homepage-banner-arrow {
+    display: none !important;
+  }
+}
+
+.homepage-banner-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 768px) {
+  .homepage-banner-dots {
+    bottom: 14px;
+    gap: 8px;
+  }
+}
+
+.homepage-banner-dot {
+  height: 6px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 350ms ease,
+              transform 250ms ease !important;
+}
+
+.homepage-banner-dot.active {
+  width: 28px;
+  background-color: #e11d48 !important;
+}
+
+@media (min-width: 768px) {
+  .homepage-banner-dot.active {
+    width: 36px;
+  }
+}
+
+.homepage-banner-dot.inactive {
+  width: 12px;
+  background-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+@media (min-width: 768px) {
+  .homepage-banner-dot.inactive {
+    width: 16px;
+  }
+}
+
+@media (hover: hover) {
+  .homepage-banner-dot.inactive:hover {
+    background-color: #ffffff !important;
+    transform: scaleY(1.25);
+  }
+}
+
+/* ==========================================================================
+   4. DIVERSE SCROLL REVEAL SYSTEM (V3)
+   Individual entrance animations tailored to each section.
+   Triggered SOLELY via IntersectionObserver when entering viewport.
+   NO premature timers!
+   ========================================================================== */
+
+/* Initial state only when JS is active */
+html.has-reveal [data-reveal] {
+  opacity: 0;
+  will-change: opacity, transform, clip-path;
+}
+
+/* Common revealed state: triggered by .is-revealed */
+html.has-reveal [data-reveal].is-revealed {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+
+/* 4.1: Section Headers & Eyebrows: Soft Upward Glide */
+html.has-reveal [data-reveal="fade-up"] {
+  transform: translateY(22px);
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 4.2: Category Grid Cards (6 cards): Alternating Reveal from Left & Right */
+html.has-reveal [data-reveal="reveal-left"] {
+  transform: translateX(-24px) scale(0.98);
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.has-reveal [data-reveal="reveal-right"] {
+  transform: translateX(24px) scale(0.98);
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Category Cards Hover Micro-interactions */
+main .grid a[href^="/xe-dap-"]:not(.category-thumbnail-link) {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease !important;
+}
+
+@media (hover: hover) {
+  main .grid a[href^="/xe-dap-"]:not(.category-thumbnail-link):hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 28px -4px rgba(16, 17, 20, 0.08) !important;
+    border-color: rgba(225, 29, 72, 0.35) !important;
+  }
+
+  main .grid a[href^="/xe-dap-"]:not(.category-thumbnail-link):hover img {
+    transform: scale(1.06) !important;
+  }
+
+  main .grid a[href^="/xe-dap-"]:not(.category-thumbnail-link):hover svg {
+    transform: translateX(5px) !important;
+    color: #e11d48 !important;
+  }
+}
+
+main .grid a[href^="/xe-dap-"]:not(.category-thumbnail-link) img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+main .grid a[href^="/xe-dap-"]:not(.category-thumbnail-link) svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease !important;
+}
+
+/* 4.3: 5 Category Thumbnail Banners: Alternating Mask Reveal / Clip-Path Wipe */
+/* Odd index: Reveals from Left to Right */
+html.has-reveal [data-reveal="mask-reveal-left"] {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.15;
+  transition: clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Even index: Reveals from Right to Left */
+html.has-reveal [data-reveal="mask-reveal-right"] {
+  clip-path: inset(0 0 0 100%);
+  opacity: 0.15;
+  transition: clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.has-reveal [data-reveal="mask-reveal-left"].is-revealed,
+html.has-reveal [data-reveal="mask-reveal-right"].is-revealed {
+  clip-path: inset(0 0 0 0) !important;
+  opacity: 1 !important;
+}
+
+/* 4.4: Product Cards: Staggered Elevation & Reveal */
+html.has-reveal [data-reveal="stagger-card"] {
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 4.5: Brand Cards: Pop & Scale Cascade */
+html.has-reveal [data-reveal="brand-pop"] {
+  transform: scale(0.92) translateY(14px);
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 4.6: Consultation Box: Subtle Expand */
+html.has-reveal [data-reveal="consult-expand"] {
+  transform: scale(0.97) translateY(18px);
+  transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 4.7: News Article Cards: Upward Tilt & Slide */
+html.has-reveal [data-reveal="news-cascade"] {
+  transform: translateY(22px);
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   5. PRODUCT CARDS & MICRO-INTERACTIONS (HIGH PRIORITY)
+   ========================================================================== */
+article.group {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease !important;
+  will-change: transform, box-shadow;
+}
+
+@media (hover: hover) {
+  article.group:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 16px 36px -6px rgba(16, 17, 20, 0.11) !important;
+    border-color: rgba(225, 29, 72, 0.25) !important;
+  }
+}
+
+/* Bike Image Zoom Inside Card */
+article.group img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  article.group:hover img {
+    transform: scale(1.05) !important;
+  }
+}
+
+/* Heart (Favorite) Button Feedback Animation */
+@keyframes heartBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35) rotate(-10deg); }
+  70% { transform: scale(0.92) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+button[aria-label*="yêu thích"],
+button[aria-label*="so sánh"] {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease !important;
+}
+
+@media (hover: hover) {
+  button[aria-label*="yêu thích"]:hover,
+  button[aria-label*="so sánh"]:hover {
+    transform: scale(1.12) !important;
+  }
+}
+
+button[aria-label*="yêu thích"]:active,
+button[aria-label*="so sánh"]:active,
+.btn-heart-bounce {
+  animation: heartBounce 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Add to Cart Button Feedback Animation */
+@keyframes cartPress {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.88); }
+  80% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+button[aria-label*="Thêm"],
+button[aria-label*="giỏ"] {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.2s ease,
+              box-shadow 0.2s ease !important;
+}
+
+@media (hover: hover) {
+  button[aria-label*="Thêm"]:hover,
+  button[aria-label*="giỏ"]:hover {
+    transform: scale(1.06) !important;
+    background-color: #c6000b !important;
+    box-shadow: 0 4px 14px -2px rgba(225, 29, 72, 0.4) !important;
+  }
+}
+
+button[aria-label*="Thêm"]:active,
+button[aria-label*="giỏ"]:active,
+.btn-cart-press {
+  animation: cartPress 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Header Cart Badge Counter Bump Animation */
+@keyframes cartBadgeBump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.45) translateY(-3px); }
+  70% { transform: scale(0.9) translateY(1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.cart-badge-bump {
+  animation: cartBadgeBump 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* "Xem chi tiết" Link Inside Card */
+article.group a[href*="/san-pham/"]:not(:first-child) {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (hover: hover) {
+  article.group:hover a[href*="/san-pham/"]:not(:first-child) {
+    border-color: #e11d48 !important;
+    color: #e11d48 !important;
+  }
+}
+
+/* ==========================================================================
+   6. CATEGORY THUMBNAIL BANNERS (ROYAL BIKE) - FULL VIEWPORT (100vw)
+   Edge-to-edge full width display matching Image 2 reference.
+   Pristine 3:1 natural ratio, zero distortion, zero blur, zero fake layers.
+   ========================================================================== */
+.category-thumbnail-link {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden !important;
+  background-color: #ffffff !important;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .category-thumbnail-link:hover {
+    opacity: 0.98;
+    transform: translateY(-2px);
+  }
+}
+
+.category-thumbnail-container {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-color: #ffffff !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.category-thumbnail-container picture {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.category-thumbnail-img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.category-thumbnail-link + .wrap {
+  margin-top: 20px !important;
+}
+
+/* ==========================================================================
+   7. FILTER TABS & PRODUCT LIST TRANSITIONS
+   ========================================================================== */
+div:has(> button[type="button"][class*="rounded-full"]) button {
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+div:has(> button[type="button"][class*="rounded-full"]) button:active {
+  transform: scale(0.95);
+}
+
+/* Grid transition on filter change */
+.grid.tab-transitioning {
+  opacity: 0.4;
+  transform: scale(0.99);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* ==========================================================================
+   8. BRAND CARDS (ROYAL BIKE)
+   Lift 3px, light red border, logo zoom 1.05, arrow translate 4px.
+   ========================================================================== */
+a[href*="brand="] {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 250ms ease,
+              background-color 250ms ease !important;
+}
+
+a[href*="brand="] .brand-logo-img {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+
+a[href*="brand="] svg {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 250ms ease !important;
+}
+
+@media (hover: hover) {
+  a[href*="brand="]:hover {
+    transform: translateY(-3px) !important;
+    border-color: rgba(225, 29, 72, 0.45) !important;
+    box-shadow: 0 10px 24px -4px rgba(16, 17, 20, 0.08) !important;
+  }
+
+  a[href*="brand="]:hover .brand-logo-img {
+    transform: scale(1.05) !important;
+  }
+
+  a[href*="brand="]:hover svg {
+    transform: translateX(4px) !important;
+    color: #e11d48 !important;
+  }
+}
+
+/* ==========================================================================
+   9. CONSULTATION TOOL & FORM CONTROLS
+   ========================================================================== */
+select,
+input[type="text"],
+input[type="number"],
+input[type="email"] {
+  transition: border-color 0.22s ease,
+              box-shadow 0.22s ease,
+              background-color 0.2s ease,
+              transform 0.2s ease !important;
+}
+
+select:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus {
+  border-color: #e11d48 !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16) !important;
+  transform: translateY(-1px);
+}
+
+/* Consultation Submit Button */
+section button[type="submit"],
+section form button {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.22s ease,
+              box-shadow 0.22s ease !important;
+}
+
+@media (hover: hover) {
+  section button[type="submit"]:hover,
+  section form button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 22px -2px rgba(225, 29, 72, 0.35) !important;
+  }
+}
+
+section button[type="submit"]:active,
+section form button:active {
+  transform: scale(0.96) !important;
+}
+
+/* ==========================================================================
+   10. NEWS & FOOTER
+   ========================================================================== */
+article a[href^="/tin-tuc/"] img,
+a[href^="/tin-tuc/"] article img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (hover: hover) {
+  article:has(a[href^="/tin-tuc/"]):hover img,
+  a[href^="/tin-tuc/"]:hover img {
+    transform: scale(1.05) !important;
+  }
+}
+
+footer a {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  footer a:hover {
+    color: #e11d48 !important;
+  }
+}
+
+/* ==========================================================================
+   11. FLOATING BUTTONS (CTA DOCK)
+   Clean, smooth hover scale, active press feedback.
+   Zero repetitive vibration or blinking.
+   ========================================================================== */
+/* ==========================================================================
+   FLOATING ACTION BUTTONS - PULSE RIPPLE & SHAKE ANIMATIONS
+   ========================================================================== */
+.floating-actions-container {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .floating-actions-container {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    gap: 12px;
+  }
+}
+
+.floating-btn-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 9999px;
+  pointer-events: auto;
+  text-decoration: none;
+  background: transparent;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease !important;
+  will-change: transform;
+}
+
+.floating-btn-zalo {
+  background: #0068FF !important;
+  box-shadow: 0 4px 14px rgba(0, 104, 255, 0.4) !important;
+}
+
+.floating-btn-call {
+  background: #16A34A !important;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4) !important;
+}
+
+@media (max-width: 639px) {
+  .floating-btn-item {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Image inside button */
+.floating-btn-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease !important;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+/* Hover & Active States */
+@media (hover: hover) {
+  .floating-btn-item:hover {
+    transform: scale(1.08) translateY(-2px) !important;
+  }
+  .floating-btn-item:hover img {
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28)) !important;
+    animation-play-state: paused !important;
+  }
+}
+
+.floating-btn-item:active {
+  transform: scale(0.94) !important;
+}
+
+.floating-btn-item:active img {
+  animation-play-state: paused !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. PULSE RIPPLE EFFECT (Sóng lan tỏa tròn từ tâm)
+   -------------------------------------------------------------------------- */
+.floating-btn-item::before,
+.floating-btn-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Zalo Pulse Ripple (Xanh dương) */
+.floating-btn-zalo::before {
+  background-color: rgba(0, 104, 255, 0.24);
+  border: 1.5px solid rgba(0, 104, 255, 0.65);
+  box-shadow: 0 0 10px rgba(0, 104, 255, 0.3);
+  animation: zaloPulseRipple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: 0s;
+}
+
+.floating-btn-zalo::after {
+  background-color: rgba(0, 104, 255, 0.18);
+  border: 1.5px solid rgba(0, 104, 255, 0.55);
+  box-shadow: 0 0 10px rgba(0, 104, 255, 0.25);
+  animation: zaloPulseRipple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: 0.65s;
+}
+
+@keyframes zaloPulseRipple {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Gọi điện Pulse Ripple (Xanh lá) */
+.floating-btn-call::before {
+  background-color: rgba(22, 198, 12, 0.24);
+  border: 1.5px solid rgba(22, 198, 12, 0.65);
+  box-shadow: 0 0 10px rgba(22, 198, 12, 0.3);
+  animation: callPulseRipple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: 0s;
+}
+
+.floating-btn-call::after {
+  background-color: rgba(22, 198, 12, 0.18);
+  border: 1.5px solid rgba(22, 198, 12, 0.55);
+  box-shadow: 0 0 10px rgba(22, 198, 12, 0.25);
+  animation: callPulseRipple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: 0.65s;
+}
+
+@keyframes callPulseRipple {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. SHAKE EFFECT (Rung lắc ngắt quãng lệch nhịp)
+   -------------------------------------------------------------------------- */
+@keyframes floatingIconShake {
+  0% {
+    transform: rotate(0deg) translateX(0);
+  }
+  2% {
+    transform: rotate(-6deg) translateX(-3px);
+  }
+  4% {
+    transform: rotate(5deg) translateX(3px);
+  }
+  6% {
+    transform: rotate(-5deg) translateX(-3px);
+  }
+  8% {
+    transform: rotate(4deg) translateX(2px);
+  }
+  10% {
+    transform: rotate(-2deg) translateX(-1px);
+  }
+  12% {
+    transform: rotate(0deg) translateX(0);
+  }
+  100% {
+    transform: rotate(0deg) translateX(0);
+  }
+}
+
+/* Zalo rung ở 0.5s trong chu kỳ 5s */
+.floating-btn-zalo img {
+  animation: floatingIconShake 5s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  animation-delay: 0.5s;
+}
+
+/* Gọi điện rung ở 3.0s trong chu kỳ 5s (lệch 2.5s) */
+.floating-btn-call img {
+  animation: floatingIconShake 5s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  animation-delay: 3s;
+}
+
+/* --------------------------------------------------------------------------
+   3. PREFERS-REDUCED-MOTION SUPPORT
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .floating-btn-zalo::before,
+  .floating-btn-zalo::after,
+  .floating-btn-call::before,
+  .floating-btn-call::after,
+  .floating-btn-zalo img,
+  .floating-btn-call img {
+    animation: none !important;
+    opacity: 0 !important;
+    transform: none !important;
+  }
+}
+
+/* Floating Tooltip */
+.floating-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: rgba(16, 17, 20, 0.92);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.floating-tooltip::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent transparent rgba(16, 17, 20, 0.92);
+}
+
+@media (hover: hover) {
+  .floating-btn-item:hover .floating-tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+@media (max-width: 639px) {
+  .floating-tooltip {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   MOBILE MENU DRAWER & ACCORDION (ROYAL BIKE V3)
+   ========================================================================== */
+@keyframes mobileDrawerSlideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.mobile-drawer-panel {
+  animation: mobileDrawerSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+@keyframes accordionExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-accordion-content {
+  animation: accordionExpand 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mobile-nav-item:active {
+  background-color: #FFF1F2 !important;
+}
+
+.mobile-sub-item:active {
+  background-color: #FEE2E2 !important;
+  color: #E60012 !important;
+}
+
+
+/* ==========================================================================
+   MOBILE MENU DRAWER & ACCORDION (ROYAL BIKE V3 DEDICATED CLASSES)
+   ========================================================================== */
+.mobile-drawer-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.mobile-drawer-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  height: 100%;
+  width: 88%;
+  max-width: 360px;
+  flex-direction: column;
+  background-color: #ffffff;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: mobileDrawerSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.mobile-menu-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  height: 68px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
+  padding: 0 20px;
+}
+
+.mobile-menu-body {
+  flex: 1 1 0%;
+  overflow-y: auto;
+  padding: 16px 16px 32px 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-nav-link {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 14px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2023;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:active {
+  background-color: #FFF1F2;
+  color: #E60012;
+}
+
+.mobile-hotline-pill {
+  margin-top: 10px;
+  margin-bottom: 6px;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  border: 1px solid #FFE4E6;
+  background-color: #FFF1F2;
+  padding: 11px 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #E60012;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.mobile-hotline-pill:active {
+  transform: scale(0.98);
+  background-color: #FEE2E2;
+}
+
+.mobile-section-heading {
+  margin-top: 22px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6B7280;
+}
+
+.mobile-accordion-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-accordion-row {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 2px;
+}
+
+.mobile-accordion-row:last-child {
+  border-bottom: none;
+}
+
+.mobile-accordion-btn {
+  display: flex;
+  min-height: 48px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2023;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-accordion-btn.is-active {
+  background-color: #FFF1F2 !important;
+  color: #E60012 !important;
+}
+
+.mobile-accordion-btn:active {
+  background-color: #FFF1F2;
+}
+
+.mobile-chevron-icon {
+  width: 18px;
+  height: 18px;
+  color: #9CA3AF;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.mobile-chevron-icon.is-open {
+  transform: rotate(180deg);
+  color: #E60012 !important;
+}
+
+.mobile-accordion-panel {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  margin-left: 12px;
+  border-radius: 12px;
+  background-color: #F9FAFB;
+  padding: 6px 6px;
+  animation: accordionExpand 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mobile-sub-link {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mobile-sub-link:hover,
+.mobile-sub-link:active {
+  background-color: #ffffff;
+  color: #E60012;
+}
+
+.mobile-sub-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #9CA3AF;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease;
+}
+
+.mobile-sub-link:hover .mobile-sub-dot,
+.mobile-sub-link:active .mobile-sub-dot {
+  background-color: #E60012;
+}
+
+.mobile-menu-divider {
+  margin: 18px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+
+/* ==========================================================================
+   MEGA MENU ACCURATE INTERACTION FIX (ROYAL BIKE)
+   Ensures unhovered items never inherit router active styling.
+   Only genuine :hover or :focus triggers #FFF1F2 background & red indicator.
+   ========================================================================== */
+header div[class*="group-hover:visible"] ul li a,
+nav div[class*="group-hover:visible"] ul li a,
+div[class*="group-hover:visible"] ul li a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 6px 10px 6px 12px !important;
+  margin: 0 !important;
+  border-radius: 7px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  color: #4b5563 !important;
+  text-decoration: none !important;
+  background-color: transparent !important;
+  overflow: hidden !important;
+  transform: none !important;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease !important;
+}
+
+header div[class*="group-hover:visible"] ul li a::before,
+nav div[class*="group-hover:visible"] ul li a::before,
+div[class*="group-hover:visible"] ul li a::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 4px !important;
+  bottom: 4px !important;
+  width: 3px !important;
+  background-color: #E60012 !important;
+  border-radius: 0 3px 3px 0 !important;
+  opacity: 0 !important;
+  transform: scaleY(0.3) translateX(-2px) !important;
+  transform-origin: center left !important;
+  transition: opacity 200ms ease, transform 200ms ease !important;
+  pointer-events: none !important;
+}
+
+/* Hover state: only on hover/focus */
+@media (hover: hover) {
+  header div[class*="group-hover:visible"] ul li a:hover,
+  nav div[class*="group-hover:visible"] ul li a:hover,
+  div[class*="group-hover:visible"] ul li a:hover,
+  header div[class*="group-hover:visible"] ul li a:focus,
+  nav div[class*="group-hover:visible"] ul li a:focus,
+  div[class*="group-hover:visible"] ul li a:focus {
+    background-color: #FFF1F2 !important;
+    color: #E60012 !important;
+    transform: translateX(4px) !important;
+  }
+
+  header div[class*="group-hover:visible"] ul li a:hover::before,
+  nav div[class*="group-hover:visible"] ul li a:hover::before,
+  div[class*="group-hover:visible"] ul li a:hover::before,
+  header div[class*="group-hover:visible"] ul li a:focus::before,
+  nav div[class*="group-hover:visible"] ul li a:focus::before,
+  div[class*="group-hover:visible"] ul li a:focus::before {
+    opacity: 1 !important;
+    transform: scaleY(1) translateX(0) !important;
+  }
+}
+
+/* Clear any router .active or [data-status="active"] from unhovered mega menu items */
+header div[class*="group-hover:visible"] ul li a:not(:hover):not(:focus),
+header div[class*="group-hover:visible"] ul li a.active:not(:hover):not(:focus),
+header div[class*="group-hover:visible"] ul li a[data-status="active"]:not(:hover):not(:focus),
+header div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:focus),
+nav div[class*="group-hover:visible"] ul li a:not(:hover):not(:focus),
+nav div[class*="group-hover:visible"] ul li a.active:not(:hover):not(:focus),
+nav div[class*="group-hover:visible"] ul li a[data-status="active"]:not(:hover):not(:focus),
+nav div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:focus),
+div[class*="group-hover:visible"] ul li a:not(:hover):not(:focus),
+div[class*="group-hover:visible"] ul li a.active:not(:hover):not(:focus),
+div[class*="group-hover:visible"] ul li a[data-status="active"]:not(:hover):not(:focus),
+div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:focus) {
+  background-color: transparent !important;
+  color: #4b5563 !important;
+  font-weight: normal !important;
+  transform: none !important;
+}
+
+header div[class*="group-hover:visible"] ul li a:not(:hover):not(:focus)::before,
+header div[class*="group-hover:visible"] ul li a.active:not(:hover):not(:focus)::before,
+header div[class*="group-hover:visible"] ul li a[data-status="active"]:not(:hover):not(:focus)::before,
+header div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:focus)::before,
+nav div[class*="group-hover:visible"] ul li a:not(:hover):not(:focus)::before,
+nav div[class*="group-hover:visible"] ul li a.active:not(:hover):not(:focus)::before,
+nav div[class*="group-hover:visible"] ul li a[data-status="active"]:not(:hover):not(:focus)::before,
+nav div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:focus)::before,
+div[class*="group-hover:visible"] ul li a:not(:hover):not(:focus)::before,
+div[class*="group-hover:visible"] ul li a.active:not(:hover):not(:focus)::before,
+div[class*="group-hover:visible"] ul li a[data-status="active"]:not(:hover):not(:focus)::before,
+div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:focus)::before {
+  opacity: 0 !important;
+  display: none !important;
+}
+
