@@ -131,11 +131,11 @@
       else if (observer) observer.observe(el);
     });
 
-    // 3.2: Category Grid Cards (6 cards) -> Alternating reveal from left & right (900ms, stagger 100ms)
+    // 3.2: Category Grid Cards -> Exclude .cat-showcase-card so 4-card grid reveals uniformly at equal size
     const categoryLinks = root.querySelectorAll('main a[href^="/xe-dap-"], .grid a[href^="/xe-dap-"]');
     let catIdx = 0;
     categoryLinks.forEach(link => {
-      if (link.querySelector('img') && !link.hasAttribute('data-reveal') && !link.closest('article') && !link.classList.contains('category-thumbnail-link')) {
+      if (link.querySelector('img') && !link.hasAttribute('data-reveal') && !link.closest('article') && !link.classList.contains('category-thumbnail-link') && !link.classList.contains('cat-showcase-card')) {
         const revealType = (catIdx % 2 === 0) ? 'reveal-left' : 'reveal-right';
         link.setAttribute('data-reveal', revealType);
         const staggerDelay = (catIdx % 6) * 100; // 100ms stagger

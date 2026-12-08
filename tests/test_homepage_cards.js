@@ -1,7 +1,7 @@
 const { runChromeTest } = require('./utils/chrome-runner');
 
 async function testHomepageCards(targetUrl = 'http://127.0.0.1:3000/') {
-  console.log(`[Test] Checking Homepage 6 Cards on ${targetUrl}...`);
+  console.log(`[Test] Checking Homepage 4 Category Cards on ${targetUrl}...`);
 
   return await runChromeTest(async ({ sendCdp }) => {
     await sendCdp('Page.navigate', { url: targetUrl });
@@ -10,34 +10,41 @@ async function testHomepageCards(targetUrl = 'http://127.0.0.1:3000/') {
     const result = await sendCdp('Runtime.evaluate', {
       expression: `
         (() => {
-          const cards = Array.from(document.querySelectorAll('a[href*="/xe-dap-"]'))
-            .filter(a => (a.textContent || '').includes('Xem xe'));
+          const cards = Array.from(document.querySelectorAll('.cat-showcase-card'));
+          const expectedTitles = ['XE ĐẠP TRẺ EM', 'XE ĐẠP HỌC SINH', 'XE ĐẠP NGƯỜI LỚN', 'XE ĐẠP ĐUA'];
 
-          return cards.map(c => {
+          const details = cards.map(c => {
             const h3 = c.querySelector('h3');
+            const l1 = h3 ? (h3.querySelector('.cat-showcase-line1')?.textContent || '').trim() : '';
+            const l2 = h3 ? (h3.querySelector('.cat-showcase-line2')?.textContent || '').trim() : '';
             const img = c.querySelector('img');
-            const hasBlack = !!c.querySelector('div[class*="from-black"]') || !!c.querySelector('div[class*="bg-gradient"]');
+            const rect = c.getBoundingClientRect();
             return {
-              title: h3 ? h3.textContent.trim() : '',
-              hasBlackOverlay: hasBlack,
+              title: (l1 + ' ' + l2).trim(),
+              href: c.getAttribute('href'),
+              width: Math.round(rect.width),
+              height: Math.round(rect.height),
               imgSrc: img ? img.src : null,
               imgComplete: img ? img.complete : false,
               imgNaturalWidth: img ? img.naturalWidth : 0
             };
           });
+
+          const orderMatches = details.length === 4 && details.every((d, idx) => d.title === expectedTitles[idx]);
+          return { orderMatches, details };
         })()
       `,
       returnByValue: true
     });
 
-    const cards = result.result.value || [];
-    const passed = cards.length === 6 && cards.every(c => !c.hasBlackOverlay && c.imgNaturalWidth > 0);
+    const { orderMatches, details = [] } = result.result.value || {};
+    const passed = orderMatches && details.every(c => c.imgComplete && c.imgNaturalWidth > 0);
 
     return {
-      name: 'Homepage 6 Cards Test',
+      name: 'Homepage 4 Category Cards Test',
       passed,
-      count: cards.length,
-      details: cards
+      count: details.length,
+      details
     };
   }, { width: 1440, height: 900 });
 }
