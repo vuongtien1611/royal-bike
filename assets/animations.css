@@ -1704,12 +1704,12 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 @media (min-width: 768px) {
   .cat-showcase-header {
-    margin-bottom: 34px;
+    margin-bottom: 24px;
   }
 }
 
@@ -1773,8 +1773,20 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   padding: 0 8px;
 }
 
+.cat-showcase-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .cat-showcase-footer {
+    margin-top: 32px;
+  }
+}
+
 .cat-showcase-cta {
-  margin-top: 16px;
+  margin-top: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1796,7 +1808,7 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
 
 @media (min-width: 768px) {
   .cat-showcase-cta {
-    margin-top: 20px;
+    margin-top: 0;
     padding: 12px 28px;
     font-size: 14.5px;
     gap: 10px;
@@ -2260,6 +2272,7 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
     object-position: right bottom;
   }
 }
+
 /* ==========================================================================
    FEATURED PRODUCTS SECTION HEADER (SẢN PHẨM NỔI BẬT)
    ========================================================================== */
