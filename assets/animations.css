@@ -8,6 +8,7 @@
    1. GLOBAL SYSTEM & ACCESSIBILITY (PREFERS-REDUCED-MOTION)
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -58,12 +59,11 @@ html.reduced-motion [data-reveal] {
   }
 }
 
-   ========================================================================== */
-header.sticky {
+==========================================================================*/ header.sticky {
   transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.3s ease,
-              padding 0.3s ease;
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    padding 0.3s ease;
   will-change: box-shadow, background-color, padding;
 }
 
@@ -79,6 +79,7 @@ header.header-scrolled {
     opacity: 0;
     transform: none;
   }
+
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -121,8 +122,8 @@ nav a[href]:not([class*="bg-primary"]):not([class*="btn"])::after {
 header div[class*="group-hover:visible"] {
   transform-origin: top center;
   transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              visibility 0.22s ease !important;
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.22s ease !important;
 }
 
 
@@ -150,9 +151,9 @@ header div[class*="group-hover:visible"] ul li a {
   overflow: hidden !important;
   transform: translateZ(0);
   transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 220ms ease !important;
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease !important;
   will-change: transform, background-color, color;
 }
 
@@ -170,22 +171,23 @@ header div[class*="group-hover:visible"] ul li a::before {
   transform: scaleY(0.3) translateX(-2px) !important;
   transform-origin: center left !important;
   transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 220ms ease !important;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease !important;
   pointer-events: none !important;
 }
 
 /* Hover State */
 @media (hover: hover) {
+
   header div[class*="group-hover:visible"] ul li a:hover,
-header div[class*="group-hover:visible"] ul li a:focus {
+  header div[class*="group-hover:visible"] ul li a:focus {
     background-color: #FFF1F2 !important;
     color: #E60012 !important;
     transform: translateX(4px) !important;
   }
 
   header div[class*="group-hover:visible"] ul li a:hover::before,
-header div[class*="group-hover:visible"] ul li a:focus::before {
+  header div[class*="group-hover:visible"] ul li a:focus::before {
     opacity: 1 !important;
     transform: scaleY(1) translateX(0) !important;
   }
@@ -242,7 +244,7 @@ header div.absolute[class*="z-50"] a[href*="/san-pham/"] {
   position: relative !important;
   border-radius: 7px !important;
   transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 header div.absolute[class*="z-50"] a[href*="/san-pham/"]::before {
@@ -258,7 +260,7 @@ header div.absolute[class*="z-50"] a[href*="/san-pham/"]::before {
   transform: scaleY(0.4) translateX(-2px) !important;
   transform-origin: center left !important;
   transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
   pointer-events: none !important;
 }
 
@@ -285,8 +287,8 @@ div[class*="max-w-[340px]"] ul li a {
   padding-left: 12px !important;
   padding-right: 12px !important;
   transition: background-color 200ms ease,
-              color 200ms ease,
-              transform 200ms ease !important;
+    color 200ms ease,
+    transform 200ms ease !important;
 }
 
 div[class*="max-w-[340px]"] ul li a::before {
@@ -339,9 +341,9 @@ header input[type="search"],
 header input[aria-label*="Tìm kiếm"],
 input[placeholder*="Tìm kiếm"] {
   transition: border-color 0.25s ease,
-              box-shadow 0.25s ease,
-              background-color 0.25s ease,
-              transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 header input[type="search"]:focus,
@@ -383,8 +385,13 @@ header button[type="submit"]:active {
 }
 
 @keyframes bannerSkeleton {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .homepage-banner-slide {
@@ -422,8 +429,8 @@ header button[type="submit"]:active {
   backdrop-filter: blur(4px);
   cursor: pointer;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.22s ease,
-              opacity 0.25s ease !important;
+    background-color 0.22s ease,
+    opacity 0.25s ease !important;
   opacity: 0;
   outline: none;
 }
@@ -474,8 +481,8 @@ header button[type="submit"]:active {
   cursor: pointer;
   padding: 0;
   transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 350ms ease,
-              transform 250ms ease !important;
+    background-color 350ms ease,
+    transform 250ms ease !important;
 }
 
 .homepage-banner-dot.active {
@@ -531,27 +538,27 @@ html.has-reveal [data-reveal].is-revealed {
 html.has-reveal [data-reveal="fade-up"] {
   transform: translateY(22px);
   transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 4.2: Category Grid Cards (6 cards): Alternating Reveal from Left & Right */
 html.has-reveal [data-reveal="reveal-left"] {
   transform: translateX(-24px) scale(0.98);
   transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.has-reveal [data-reveal="reveal-right"] {
   transform: translateX(24px) scale(0.98);
   transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Category Cards Hover Micro-interactions */
 main .grid a[href^="/xe-dap-"]:not(.category-thumbnail-link) {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s ease !important;
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease !important;
 }
 
 @media (hover: hover) {
@@ -585,7 +592,7 @@ html.has-reveal [data-reveal="mask-reveal-left"] {
   clip-path: inset(0 100% 0 0);
   opacity: 0.15;
   transition: clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Even index: Reveals from Right to Left */
@@ -593,7 +600,7 @@ html.has-reveal [data-reveal="mask-reveal-right"] {
   clip-path: inset(0 0 0 100%);
   opacity: 0.15;
   transition: clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.has-reveal [data-reveal="mask-reveal-left"].is-revealed,
@@ -606,28 +613,28 @@ html.has-reveal [data-reveal="mask-reveal-right"].is-revealed {
 html.has-reveal [data-reveal="stagger-card"] {
   transform: translateY(24px) scale(0.98);
   transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 4.5: Brand Cards: Pop & Scale Cascade */
 html.has-reveal [data-reveal="brand-pop"] {
   transform: scale(0.92) translateY(14px);
   transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 4.6: Consultation Box: Subtle Expand */
 html.has-reveal [data-reveal="consult-expand"] {
   transform: scale(0.97) translateY(18px);
   transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 4.7: News Article Cards: Upward Tilt & Slide */
 html.has-reveal [data-reveal="news-cascade"] {
   transform: translateY(22px);
   transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
@@ -635,8 +642,8 @@ html.has-reveal [data-reveal="news-cascade"] {
    ========================================================================== */
 article.group {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s ease !important;
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease !important;
   will-change: transform, box-shadow;
 }
 
@@ -662,20 +669,32 @@ article.group img {
 
 /* Heart (Favorite) Button Feedback Animation */
 @keyframes heartBounce {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.35) rotate(-10deg); }
-  70% { transform: scale(0.92) rotate(4deg); }
-  100% { transform: scale(1) rotate(0deg); }
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.35) rotate(-10deg);
+  }
+
+  70% {
+    transform: scale(0.92) rotate(4deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 button[aria-label*="yêu thích"],
 button[aria-label*="so sánh"] {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.2s ease,
-              background-color 0.2s ease !important;
+    border-color 0.2s ease,
+    background-color 0.2s ease !important;
 }
 
 @media (hover: hover) {
+
   button[aria-label*="yêu thích"]:hover,
   button[aria-label*="so sánh"]:hover {
     transform: scale(1.12) !important;
@@ -690,20 +709,32 @@ button[aria-label*="so sánh"]:active,
 
 /* Add to Cart Button Feedback Animation */
 @keyframes cartPress {
-  0% { transform: scale(1); }
-  40% { transform: scale(0.88); }
-  80% { transform: scale(1.08); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(0.88);
+  }
+
+  80% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 button[aria-label*="Thêm"],
 button[aria-label*="giỏ"] {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.2s ease,
-              box-shadow 0.2s ease !important;
+    background-color 0.2s ease,
+    box-shadow 0.2s ease !important;
 }
 
 @media (hover: hover) {
+
   button[aria-label*="Thêm"]:hover,
   button[aria-label*="giỏ"]:hover {
     transform: scale(1.06) !important;
@@ -720,10 +751,21 @@ button[aria-label*="giỏ"]:active,
 
 /* Header Cart Badge Counter Bump Animation */
 @keyframes cartBadgeBump {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.45) translateY(-3px); }
-  70% { transform: scale(0.9) translateY(1px); }
-  100% { transform: scale(1) translateY(0); }
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.45) translateY(-3px);
+  }
+
+  70% {
+    transform: scale(0.9) translateY(1px);
+  }
+
+  100% {
+    transform: scale(1) translateY(0);
+  }
 }
 
 .cart-badge-bump {
@@ -801,7 +843,7 @@ article.group a[href*="/san-pham/"]:not(:first-child) {
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.category-thumbnail-link + .wrap {
+.category-thumbnail-link+.wrap {
   margin-top: 20px !important;
 }
 
@@ -829,9 +871,9 @@ div:has(> button[type="button"][class*="rounded-full"]) button:active {
    ========================================================================== */
 a[href*="brand="] {
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 250ms ease,
-              background-color 250ms ease !important;
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 250ms ease,
+    background-color 250ms ease !important;
 }
 
 a[href*="brand="] .brand-logo-img {
@@ -868,9 +910,9 @@ input[type="text"],
 input[type="number"],
 input[type="email"] {
   transition: border-color 0.22s ease,
-              box-shadow 0.22s ease,
-              background-color 0.2s ease,
-              transform 0.2s ease !important;
+    box-shadow 0.22s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease !important;
 }
 
 select:focus,
@@ -886,11 +928,12 @@ input[type="email"]:focus {
 section button[type="submit"],
 section form button {
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.22s ease,
-              box-shadow 0.22s ease !important;
+    background-color 0.22s ease,
+    box-shadow 0.22s ease !important;
 }
 
 @media (hover: hover) {
+
   section button[type="submit"]:hover,
   section form button:hover {
     transform: translateY(-2px) !important;
@@ -912,6 +955,7 @@ a[href^="/tin-tuc/"] article img {
 }
 
 @media (hover: hover) {
+
   article:has(a[href^="/tin-tuc/"]):hover img,
   a[href^="/tin-tuc/"]:hover img {
     transform: scale(1.05) !important;
@@ -1005,6 +1049,7 @@ footer a {
   .floating-btn-item:hover {
     transform: scale(1.08) translateY(-2px) !important;
   }
+
   .floating-btn-item:hover img {
     filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28)) !important;
     animation-play-state: paused !important;
@@ -1056,9 +1101,11 @@ footer a {
     transform: scale(0.96);
     opacity: 0.85;
   }
+
   50% {
     opacity: 0.5;
   }
+
   100% {
     transform: scale(1.6);
     opacity: 0;
@@ -1087,9 +1134,11 @@ footer a {
     transform: scale(0.96);
     opacity: 0.85;
   }
+
   50% {
     opacity: 0.5;
   }
+
   100% {
     transform: scale(1.6);
     opacity: 0;
@@ -1103,24 +1152,31 @@ footer a {
   0% {
     transform: rotate(0deg) translateX(0);
   }
+
   2% {
     transform: rotate(-6deg) translateX(-3px);
   }
+
   4% {
     transform: rotate(5deg) translateX(3px);
   }
+
   6% {
     transform: rotate(-5deg) translateX(-3px);
   }
+
   8% {
     transform: rotate(4deg) translateX(2px);
   }
+
   10% {
     transform: rotate(-2deg) translateX(-1px);
   }
+
   12% {
     transform: rotate(0deg) translateX(0);
   }
+
   100% {
     transform: rotate(0deg) translateX(0);
   }
@@ -1142,6 +1198,7 @@ footer a {
    3. PREFERS-REDUCED-MOTION SUPPORT
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+
   .floating-btn-zalo::before,
   .floating-btn-zalo::after,
   .floating-btn-call::before,
@@ -1207,6 +1264,7 @@ footer a {
     transform: translateX(-100%);
     opacity: 0.85;
   }
+
   to {
     transform: translateX(0);
     opacity: 1;
@@ -1223,6 +1281,7 @@ footer a {
     opacity: 0;
     transform: translateY(-4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1493,6 +1552,7 @@ div[class*="group-hover:visible"] ul li a::before {
 
 /* Hover state: only on hover/focus */
 @media (hover: hover) {
+
   header div[class*="group-hover:visible"] ul li a:hover,
   nav div[class*="group-hover:visible"] ul li a:hover,
   div[class*="group-hover:visible"] ul li a:hover,
@@ -1665,7 +1725,7 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   transform: skewX(-16deg);
 }
 
-.cat-showcase-eyebrow > span {
+.cat-showcase-eyebrow>span {
   display: inline-block;
   transform: skewX(16deg);
   font-style: italic;
@@ -1682,7 +1742,8 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
     padding: 5px 26px;
     margin-bottom: 12px;
   }
-  .cat-showcase-eyebrow > span {
+
+  .cat-showcase-eyebrow>span {
     font-size: 12.5px;
   }
 }
@@ -1698,7 +1759,7 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   color: #18181b;
 }
 
-.cat-showcase-title > span {
+.cat-showcase-title>span {
   color: #cc1010;
 }
 
@@ -1798,8 +1859,8 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   padding: 12px 10px 12px;
   gap: 8px;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.28s ease,
-              box-shadow 0.28s ease !important;
+    border-color 0.28s ease,
+    box-shadow 0.28s ease !important;
 }
 
 @media (min-width: 640px) {
@@ -1828,19 +1889,23 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
 }
 
 @media (hover: hover) {
+
   .cat-showcase-card:hover,
   html.has-reveal .cat-showcase-card[data-reveal].is-revealed:hover {
     transform: translateY(-5px) !important;
     border-color: #dc2626 !important;
     box-shadow: 0 18px 34px -10px rgba(204, 16, 16, 0.22), 0 0 0 1px rgba(220, 38, 38, 0.35) !important;
   }
+
   .cat-showcase-card:hover .cat-showcase-bike {
     transform: scale(1.06);
   }
+
   .cat-showcase-card:hover .cat-showcase-btn {
     filter: brightness(1.06);
     box-shadow: 0 8px 18px -4px rgba(204, 16, 16, 0.55);
   }
+
   .cat-showcase-card:hover .cat-showcase-btn-arrow {
     transform: translateX(3px);
   }
@@ -1874,6 +1939,7 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
     height: 100%;
     min-width: 0;
   }
+
   .cat-showcase-head-group {
     order: unset;
   }
@@ -1919,6 +1985,7 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
     border-radius: 12px;
     margin-bottom: 10px;
   }
+
   .cat-showcase-icon-box svg {
     width: 23px;
     height: 23px;
@@ -1932,6 +1999,7 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
     border-radius: 13px;
     margin-bottom: 12px;
   }
+
   .cat-showcase-icon-box svg {
     width: 26px;
     height: 26px;
@@ -1988,30 +2056,81 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
 }
 
 @media (min-width: 390px) {
-  .cat-showcase-line1 { font-size: 12px; }
-  .cat-showcase-line2 { font-size: 16px; }
-  .cat-showcase-swoosh { width: 78px; }
+  .cat-showcase-line1 {
+    font-size: 12px;
+  }
+
+  .cat-showcase-line2 {
+    font-size: 16px;
+  }
+
+  .cat-showcase-swoosh {
+    width: 78px;
+  }
 }
 
 @media (min-width: 640px) {
-  .cat-showcase-line1 { font-size: 13px; gap: 6px; }
-  .cat-showcase-accent { width: 4.5px; height: 12px; }
-  .cat-showcase-line2 { font-size: 18px; }
-  .cat-showcase-swoosh { width: 88px; height: 5px; margin-top: 5px; }
+  .cat-showcase-line1 {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .cat-showcase-accent {
+    width: 4.5px;
+    height: 12px;
+  }
+
+  .cat-showcase-line2 {
+    font-size: 18px;
+  }
+
+  .cat-showcase-swoosh {
+    width: 88px;
+    height: 5px;
+    margin-top: 5px;
+  }
 }
 
 @media (min-width: 768px) {
-  .cat-showcase-line1 { font-size: 14.5px; }
-  .cat-showcase-accent { width: 5px; height: 14px; }
-  .cat-showcase-line2 { font-size: 21px; }
-  .cat-showcase-swoosh { width: 102px; height: 6px; margin-top: 6px; }
+  .cat-showcase-line1 {
+    font-size: 14.5px;
+  }
+
+  .cat-showcase-accent {
+    width: 5px;
+    height: 14px;
+  }
+
+  .cat-showcase-line2 {
+    font-size: 21px;
+  }
+
+  .cat-showcase-swoosh {
+    width: 102px;
+    height: 6px;
+    margin-top: 6px;
+  }
 }
 
 @media (min-width: 1024px) {
-  .cat-showcase-line1 { font-size: 17px; }
-  .cat-showcase-accent { width: 6px; height: 16px; }
-  .cat-showcase-line2 { font-size: 25px; }
-  .cat-showcase-swoosh { width: 124px; height: 6px; margin-top: 7px; }
+  .cat-showcase-line1 {
+    font-size: 17px;
+  }
+
+  .cat-showcase-accent {
+    width: 6px;
+    height: 16px;
+  }
+
+  .cat-showcase-line2 {
+    font-size: 25px;
+  }
+
+  .cat-showcase-swoosh {
+    width: 124px;
+    height: 6px;
+    margin-top: 7px;
+  }
 }
 
 .cat-showcase-btn {
@@ -2060,7 +2179,11 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
     padding: 7px 14px;
     gap: 7px;
   }
-  .cat-showcase-btn-arrow svg { width: 13px; height: 13px; }
+
+  .cat-showcase-btn-arrow svg {
+    width: 13px;
+    height: 13px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -2070,7 +2193,11 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
     padding: 9px 18px;
     gap: 8px;
   }
-  .cat-showcase-btn-arrow svg { width: 15px; height: 15px; }
+
+  .cat-showcase-btn-arrow svg {
+    width: 15px;
+    height: 15px;
+  }
 }
 
 /* Mobile middle bike stage (large & crisp, zero overlap) -> Desktop right ~60% stage */
@@ -2133,4 +2260,56 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
     object-position: right bottom;
   }
 }
+/* ==========================================================================
+   FEATURED PRODUCTS SECTION HEADER (SẢN PHẨM NỔI BẬT)
+   ========================================================================== */
+.featured-products-section {
+  padding: 20px 0 32px;
+}
 
+@media (min-width: 768px) {
+  .featured-products-section {
+    padding: 28px 0 44px;
+  }
+}
+
+.featured-products-wrap {
+  margin-top: 0 !important;
+}
+
+.featured-products-header {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 768px) {
+  .featured-products-header {
+    margin-bottom: 18px;
+  }
+}
+
+.featured-products-title {
+  margin: 0;
+  color: #E60012;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-size: clamp(23px, 6.7vw, 28px);
+}
+
+@media (min-width: 640px) {
+  .featured-products-title {
+    font-size: clamp(32px, 4.4vw, 38px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .featured-products-title {
+    font-size: clamp(40px, 3.2vw, 46px);
+  }
+}
