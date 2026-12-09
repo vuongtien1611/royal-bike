@@ -3489,3 +3489,35 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   border-top: 1px solid #E5E7EB;
   background: #F8FAFC;
 }
+
+
+/* Explicit responsive visibility for Category Product Sections (Desktop Grid vs Mobile Slider) */
+.cat-mobile-slider-wrap {
+  display: block;
+}
+.cat-mobile-static-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cat-desktop-grid-wrap {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .cat-mobile-slider-wrap,
+  .cat-mobile-static-wrap {
+    display: none;
+  }
+  .cat-desktop-grid-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cat-desktop-grid-wrap {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
