@@ -68,7 +68,9 @@ function handleServerFn(req, res, reqBody = '') {
         image: p.image,
         price: p.price,
         brand: p.brand,
-        category_name: p.category_name
+        category_name: p.category_name,
+        age_groups: Array.isArray(p.age_groups) ? p.age_groups : [],
+        gender: p.gender || ''
       }))
     };
     sendJson(req, res, { result: data, ...data });

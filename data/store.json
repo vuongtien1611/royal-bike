@@ -340,7 +340,9 @@
       "created_date": "2026-11-21T17:05:57.830000",
       "updated_date": "2026-11-21T17:05:57.830000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp địa hình CALIFA A950 27.5 Inch",
@@ -392,7 +394,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp địa hình Hector Fuji 3B 27.5 Inch",
@@ -424,7 +428,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp địa hình LIFE MX2500 26 Inch",
@@ -456,7 +462,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp đua Calli MR500",
@@ -510,7 +518,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp đua CALIFA CR550",
@@ -542,7 +552,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp đua LIFE RX20",
@@ -574,7 +586,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp đua CAVANIO CV-R",
@@ -606,7 +620,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp đua CALIFA CR7",
@@ -638,7 +654,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp mini Thống Nhất NEW 24",
@@ -670,7 +688,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp Califa CX4",
@@ -702,7 +722,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp địa hình Califa X3 24 Inch",
@@ -734,7 +756,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp trẻ em Royalbaby Little Swan",
@@ -766,7 +790,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp trẻ em Thống Nhất Love",
@@ -798,7 +824,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp trẻ em Royalbaby Jenny",
@@ -830,7 +858,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp nữ Miamor Honey City",
@@ -873,7 +903,9 @@
       "created_date": "2026-11-21T17:05:57.830000",
       "updated_date": "2026-11-21T17:05:57.830000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp Fascino Kitty 26 Inch",
@@ -917,7 +949,9 @@
       "created_date": "2026-11-21T17:05:57.830000",
       "updated_date": "2026-11-21T17:05:57.830000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp địa hình Fornix KM26",
@@ -949,7 +983,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp mini Thống Nhất NEW 26",
@@ -992,7 +1028,9 @@
       "created_date": "2026-11-21T17:05:57.830000",
       "updated_date": "2026-11-21T17:05:57.830000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp Thống Nhất LD 26 Tom & Jerry",
@@ -1036,7 +1074,9 @@
       "created_date": "2026-11-21T17:05:57.830000",
       "updated_date": "2026-11-21T17:05:57.830000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp Califa X5 26 Inch",
@@ -1068,7 +1108,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp Thống Nhất LD 26 We Bare Bears",
@@ -1110,7 +1152,9 @@
       "created_date": "2026-11-21T17:05:57.830000",
       "updated_date": "2026-11-21T17:05:57.830000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp thể thao TrinX GT27.5",
@@ -1142,7 +1186,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp mini LIFE BEAUTY LOVE 26 Inch",
@@ -1186,7 +1232,9 @@
       "created_date": "2026-11-21T17:05:57.830000",
       "updated_date": "2026-11-21T17:05:57.830000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp địa hình CALIFA A800 26 Inch",
@@ -1218,7 +1266,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp nữ Califa Violet",
@@ -1260,7 +1310,9 @@
       "created_date": "2026-11-21T17:05:57.830000",
       "updated_date": "2026-11-21T17:05:57.830000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp địa hình Califa QL890 27.5 Inch",
@@ -1292,7 +1344,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp mini QT City 26 Inch",
@@ -1336,7 +1390,9 @@
       "created_date": "2026-11-21T17:05:57.830000",
       "updated_date": "2026-11-21T17:05:57.830000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp đua SAVA EX8 PRO",
@@ -1368,7 +1424,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp Thống Nhất Road RPD V5",
@@ -1400,7 +1458,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp đua Life RX150",
@@ -1432,7 +1492,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp Thống Nhất GN 2.0 700C",
@@ -1464,7 +1526,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp thể thao địa hình Calli 3600",
@@ -1496,7 +1560,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp Hector Apollo 2B 26 Inch",
@@ -1528,7 +1594,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp QT 160 21S 26 Inch",
@@ -1560,7 +1628,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp Califa CX6",
@@ -1592,7 +1662,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp trẻ em Hector Ares 3B 22 Inch",
@@ -1624,7 +1696,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp trẻ em Thống Nhất Tom & Jerry 14 Inch",
@@ -1656,7 +1730,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp trẻ em Miamor Mars 18 Inch",
@@ -1688,7 +1764,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp trẻ em Topright Space Warrior",
@@ -1720,7 +1798,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     },
     {
       "name": "Xe đạp trẻ em Fornix MX20",
@@ -1752,7 +1832,9 @@
       "created_date": "2026-11-21T16:32:46.299000",
       "updated_date": "2026-11-21T16:32:46.299000",
       "created_by_id": "6b01c6987b8610f82e7fc685",
-      "is_sample": false
+      "is_sample": false,
+      "age_groups": [],
+      "gender": ""
     }
   ]
 }

@@ -84,7 +84,9 @@ function buildShimScript(store) {
             image: p.image,
             price: p.price,
             brand: p.brand,
-            category_name: p.category_name
+            category_name: p.category_name,
+            age_groups: Array.isArray(p.age_groups) ? p.age_groups : [],
+            gender: p.gender || ''
           };
         })
       };
