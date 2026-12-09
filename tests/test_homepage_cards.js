@@ -15,12 +15,10 @@ async function testHomepageCards(targetUrl = 'http://127.0.0.1:3000/') {
 
           const details = cards.map(c => {
             const h3 = c.querySelector('h3');
-            const l1 = h3 ? (h3.querySelector('.cat-showcase-line1')?.textContent || '').trim() : '';
-            const l2 = h3 ? (h3.querySelector('.cat-showcase-line2')?.textContent || '').trim() : '';
             const img = c.querySelector('img');
             const rect = c.getBoundingClientRect();
             return {
-              title: (l1 + ' ' + l2).trim(),
+              title: h3 ? h3.textContent.trim() : '',
               href: c.getAttribute('href'),
               width: Math.round(rect.width),
               height: Math.round(rect.height),
