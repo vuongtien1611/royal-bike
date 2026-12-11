@@ -2768,7 +2768,7 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
 
 .fp-card-media {
   position: relative;
-  padding: 8px 8px 2px;
+  padding: 6px 4px 0;
   background: #FFFFFF;
 }
 
@@ -2783,12 +2783,12 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 132px;
+  height: 130px;
   overflow: hidden;
 }
 
 @media (min-width: 390px) {
-  .fp-card-img-wrap { height: 144px; }
+  .fp-card-img-wrap { height: 146px; }
 }
 
 @media (min-width: 768px) {
@@ -3002,12 +3002,16 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   display: flex;
   align-items: center;
   gap: 6px;
+  width: 100%;
+  min-width: 0;
   margin-top: 10px;
 }
 
 .fp-detail-btn {
-  flex: 1 1 auto;
-  height: 36px;
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3021,10 +3025,15 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  padding: 0 6px;
+  padding: 0 4px;
   transition: background-color var(--motion-normal) var(--ease-premium),
     border-color var(--motion-normal) var(--ease-soft),
     color var(--motion-fast) var(--ease-premium);
+}
+
+@media (max-width: 359px) {
+  .fp-detail-btn { font-size: 10px; letter-spacing: -0.01em; }
+  .fp-detail-arrow { display: none; }
 }
 
 @media (min-width: 390px) {
@@ -3059,9 +3068,10 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
 }
 
 .fp-cart-btn {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
   border-radius: 10px;
   border: none;
   background: #E60012;
@@ -3079,6 +3089,7 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
 @media (min-width: 768px) {
   .fp-cart-btn {
     width: 40px;
+    flex-basis: 40px;
     height: 40px;
     border-radius: 11px;
   }
@@ -3960,5 +3971,141 @@ div[class*="group-hover:visible"] ul li a[aria-current="page"]:not(:hover):not(:
   }
   .fpx-sale {
     font-size: 18px;
+  }
+}
+
+/* ==========================================================================
+   PRODUCT CARD – MOBILE (<768px): ảnh lớn hơn, hoạ tiết nền, dải đỏ góc trái
+   Chỉ áp dụng cho .fp-card dùng chung; không đụng .fpx-card (Sản phẩm nổi bật).
+   ========================================================================== */
+@media (max-width: 767px) {
+  .fp-card { border-radius: 13px; border-color: #E5E7EB; box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.16); }
+  .fp-card-media {
+    background: repeating-linear-gradient(135deg, #FFFFFF 0 9px, #F4F5F7 9px 18px);
+    border-bottom: 1px solid #F1F2F4;
+  }
+  .fp-card-media::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 54px;
+    height: 5px;
+    border-radius: 0 0 6px 0;
+    background: linear-gradient(90deg, #E60012 0%, #FF5A4D 70%, rgba(255, 90, 77, 0) 100%);
+    pointer-events: none;
+  }
+  .fp-card-img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .fp-card-body { padding: 8px 10px 10px; }
+  .fp-fav-btn { width: 30px; height: 30px; color: #1F2937; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12); }
+  .fp-price-orig { font-size: 12px; }
+  .fp-price-sale { letter-spacing: -0.02em; }
+}
+@media (max-width: 359px) {
+  .fp-card-body { padding: 8px 8px 9px; }
+  .fp-price-sale { font-size: 16px; }
+}
+
+
+/* ==========================================================================
+   FEATURED BADGES (.fpx-head-fav & .fpx-flash) - SHAKE + ALIGNED RIPPLE
+   ========================================================================== */
+@keyframes fpxBadgeShake {
+  0%, 24%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  4% {
+    transform: translate3d(-5px, -1px, 0) rotate(-3.5deg) scale(1.03);
+  }
+  8% {
+    transform: translate3d(5px, 0, 0) rotate(3.5deg) scale(1.03);
+  }
+  12% {
+    transform: translate3d(-4px, -1px, 0) rotate(-2.8deg) scale(1.02);
+  }
+  16% {
+    transform: translate3d(4px, 0, 0) rotate(2.6deg) scale(1.02);
+  }
+  20% {
+    transform: translate3d(-2px, 0, 0) rotate(-1.2deg) scale(1.01);
+  }
+}
+
+@keyframes fpxFavRipple {
+  0% {
+    transform: rotate(-4deg) scale(0.96);
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(-4deg) scale(1.16, 1.36);
+    opacity: 0;
+  }
+}
+
+@keyframes fpxFlashRipple {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.15, 1.28);
+    opacity: 0;
+  }
+}
+
+.fpx-head-fav,
+.fpx-flash {
+  position: relative;
+  isolation: isolate;
+  will-change: transform;
+  transform-origin: center center;
+  animation: fpxBadgeShake 3.6s var(--ease-premium) infinite;
+}
+
+.fpx-head-fav {
+  animation-delay: 0s;
+}
+
+.fpx-flash {
+  animation-delay: 1.8s;
+}
+
+.fpx-head-fav::before,
+.fpx-head-fav::after {
+  content: "";
+  position: absolute;
+  inset: 22% 5% 12% 4%;
+  z-index: -1;
+  border-radius: 20px;
+  border: 2.5px solid rgba(230, 0, 18, 0.85);
+  box-shadow: 0 0 12px rgba(230, 0, 18, 0.32);
+  background: radial-gradient(circle, rgba(230, 0, 18, 0.2) 0%, rgba(230, 0, 18, 0) 72%);
+  pointer-events: none;
+  animation: fpxFavRipple 1.9s var(--ease-premium) infinite;
+}
+
+.fpx-flash::before,
+.fpx-flash::after {
+  content: "";
+  position: absolute;
+  inset: 14% 2% 2% 7%;
+  z-index: -1;
+  border-radius: 18px;
+  border: 2.5px solid rgba(230, 0, 18, 0.85);
+  box-shadow: 0 0 12px rgba(230, 0, 18, 0.32);
+  background: radial-gradient(circle, rgba(230, 0, 18, 0.2) 0%, rgba(230, 0, 18, 0) 72%);
+  pointer-events: none;
+  animation: fpxFlashRipple 1.9s var(--ease-premium) infinite;
+}
+
+.fpx-head-fav::after,
+.fpx-flash::after {
+  animation-delay: 0.65s;
+}
+
+@media (hover: hover) {
+  .fpx-head-fav:hover,
+  .fpx-flash:hover {
+    animation-play-state: paused;
   }
 }
