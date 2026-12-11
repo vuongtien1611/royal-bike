@@ -17,7 +17,9 @@ function FeaturedFlash() {
     return function () { window.clearInterval(id); };
   }, []);
   if (now === null) return null;
-  var start = cfg.start ? Date.parse(cfg.start) : NaN, end = preview || (cfg.end ? Date.parse(cfg.end) : NaN);
+  var eod = new Date(now);
+  eod.setHours(23, 59, 59, 999);
+  var start = cfg.start ? Date.parse(cfg.start) : NaN, end = preview || (cfg.end ? Date.parse(cfg.end) : eod.getTime());
   if (isNaN(end)) return null;
   if (!preview && !isNaN(start) && now < start) {
     return (0, N.jsx)("div", { className: "fpx-flash fpx-flash--note", role: "status", children: "Flash Sale sắp diễn ra" });
